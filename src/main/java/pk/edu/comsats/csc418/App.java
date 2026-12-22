@@ -57,7 +57,7 @@ public class App {
     try {
         Map<String, String> q = query(ex.getRequestURI().getRawQuery());
         int x = Integer.parseInt(q.get("x"));
-        int result = 6 * x + 6;
+        int result = CALC.score(x);
         send(ex, "/score", 200, result + "\n");
     } catch (RuntimeException e) {
         send(ex, "/score", 400, "Error: x must be a valid number\n");
