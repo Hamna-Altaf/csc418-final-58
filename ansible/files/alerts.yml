@@ -1,0 +1,20 @@
+groups:
+  - name: shopcalc-alerts
+    rules:
+      - alert: AppDown
+        expr: up{job="shopcalc"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ShopCalc application is down"
+          description: "The ShopCalc application on port 8058 is unreachable."
+
+      - alert: HighCPU
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100) > 70
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU usage is above 70%"
+          description: "CPU usage has exceeded the 70% threshold for one minute."
